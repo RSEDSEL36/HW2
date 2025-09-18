@@ -1,0 +1,86 @@
+def main():
+   
+    mydict = {
+        0: "underware",
+        1: "tank top",
+        2: "jacket"
+    }
+
+    while True:
+        # Display dictionary values
+        print(f"Matrix Size: {len(mydict)}")
+        if mydict:
+            for k, v in mydict.items():
+                print(f"{k} -> {v}")
+            print(f"\nYou have {len(mydict)}", "items in the cart")
+        else:
+            print("\nShopping Cart is empty.")
+            print("Total items: 0")
+
+        choice = input("\nWhat would you like to do [A] Add, [C] Change, [R] Remove, [S] Search, [D] Display, [X] Exit: ")
+
+        if choice == "A":
+            try:
+                key = int(input("Enter key (integer): "))
+                value = input("Enter value (string): ")
+                if key in mydict:
+                    print("Key already exists! Use 'Change' to update.")
+                else:
+                    mydict[key] = value
+                    print(f"Added: {key} -> {value}")
+            except ValueError:
+                print("Invalid input. Key must be an integer.")
+
+        elif choice == "C":
+            try:
+                key = int(input("Enter key to change: "))
+                if key in mydict:
+                    value = input("Enter new value: ")
+                    mydict[key] = value
+                    print(f"Updated: {key} -> {value}")
+                else:
+                    print("Key not found!")
+            except ValueError:
+                print("Invalid input. Key must be an integer.")
+
+        elif choice == "R":
+            try:
+                key = int(input("Enter key to remove: "))
+                if key in mydict:
+                    removed = mydict.pop(key)
+                    print(f"Removed: {key} -> {removed}")
+                else:
+                    print("Key not found!")
+            except ValueError:
+                print("Invalid input. Key must be an integer.")
+
+        elif choice == "S":
+            try:
+                key = int(input("Enter key to search: "))
+                result = mydict.get(key)
+                if result is not None:
+                    print(f"Found: {key} -> {result}")
+                else:
+                    print("Key not found.")
+            except ValueError:
+                print("Invalid input. Key must be an integer.")
+
+        elif choice == "D":
+            print("\n ITEMS in the Shopping Cart")
+            if mydict:
+                for k, v in mydict.items():
+                    print(f"{k} -> {v}")
+                print(f"Total items: {len(mydict)}")
+            else:
+                print("Shopping Cart is empty.")
+                print("Total items: 0")
+                
+        elif choice == "X":
+            print("Bye!!!!")
+            break
+
+        else:
+            print("Invalid choice. Please try again.")
+
+if __name__ == "__main__":
+    main()
